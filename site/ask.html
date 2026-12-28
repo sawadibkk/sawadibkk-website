@@ -20,7 +20,7 @@ $('f').addEventListener('input',up);$('f').addEventListener('change',up);$('f').
 function say(t){$('done').textContent=t}
 [].slice.call(document.querySelectorAll('.chip')).forEach(function(c){c.addEventListener('click',function(){var v=$('q').value.trim(),t=c.textContent;if(v.indexOf(t)<0)$('q').value=v?v+' '+t:t;up();$('q').focus()})});
 if($('wa'))$('wa').addEventListener('click',function(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank','noopener');say('WhatsApp should open with your message ready. Press send there.')});
-(function(){var B=$('sv'),C=$('ct'),E=$('cte'),D=$('done'),busy=0;
+fetch('/api/enquiry').catch(function(){});(function(){var B=$('sv'),C=$('ct'),E=$('cte'),D=$('done'),busy=0;
 function good(c){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)||(/^\+?[\d\s().-]+$/.test(c)&&c.replace(/\D/g,'').length>=8)}
 function bad(){E.hidden=false;C.setAttribute('aria-invalid','true');C.focus()}
 C.addEventListener('input',function(){E.hidden=true;C.removeAttribute('aria-invalid')});
